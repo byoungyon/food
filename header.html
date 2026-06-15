@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>참숯과 닭발 - 헤더</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Serif KR', 'Malgun Gothic', serif; background: #1a1a1a; color: #f0e6d3; min-height: 200vh; }
+
+    #main-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26, 20, 15, 0.97);
+      border-bottom: 2px solid rgba(242, 140, 40, 0.35);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: padding 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 88px; transition: height 0.4s ease;
+    }
+    #main-header.scrolled { background: rgba(20, 14, 8, 0.98); border-bottom-color: rgba(214, 69, 65, 0.5); box-shadow: 0 4px 32px rgba(0,0,0,0.55); }
+    #main-header.scrolled .header-inner { height: 62px; }
+    #main-header.scrolled .logo-emblem { transform: scale(0.82); }
+    #main-header.scrolled .logo-main-text { font-size: 1.45rem; }
+    #main-header.scrolled .logo-sub-text { opacity: 0; max-height: 0; }
+
+    .logo-wrap { display: flex; align-items: center; gap: 14px; text-decoration: none; user-select: none; }
+    .logo-emblem { width: 58px; height: 58px; flex-shrink: 0; transition: transform 0.4s ease; filter: drop-shadow(0 0 10px rgba(242, 140, 40, 0.5)); }
+    .logo-text-block { display: flex; flex-direction: column; gap: 2px; }
+    .logo-main-text {
+      font-family: 'Noto Serif KR', serif; font-size: 1.65rem; font-weight: 700;
+      letter-spacing: 0.06em; line-height: 1;
+      background: linear-gradient(135deg, #F28C28 0%, #D64541 55%, #F28C28 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      transition: font-size 0.4s ease;
+    }
+    .logo-sub-text {
+      font-size: 0.62rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(240, 210, 160, 0.65); overflow: hidden; max-height: 20px;
+      transition: opacity 0.3s ease, max-height 0.4s ease;
+    }
+    .main-nav { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      position: relative; padding: 7px 14px; font-size: 0.875rem; font-weight: 600;
+      letter-spacing: 0.04em; color: rgba(240, 225, 200, 0.82); text-decoration: none;
+      border-radius: 4px; transition: color 0.25s, background 0.25s; white-space: nowrap;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 3px; left: 50%;
+      width: 0; height: 1.5px;
+      background: linear-gradient(90deg, #F28C28, #D64541); border-radius: 2px;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+    .nav-link:hover { color: #F28C28; background: rgba(242,140,40,0.08); }
+    .nav-link:hover::after { width: calc(100% - 28px); left: 14px; }
+    .nav-link.nav-reserve {
+      margin-left: 10px; padding: 8px 22px; color: #fff;
+      background: linear-gradient(135deg, #D64541 0%, #F28C28 100%);
+      border-radius: 30px; font-weight: 700; letter-spacing: 0.08em;
+      box-shadow: 0 3px 18px rgba(214, 69, 65, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    .nav-link.nav-reserve::after { display: none; }
+    .nav-link.nav-reserve:hover { transform: translateY(-2px); box-shadow: 0 6px 26px rgba(214, 69, 65, 0.65); filter: brightness(1.08); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: #F28C28; border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .mobile-nav { display: none; flex-direction: column; background: rgba(22, 14, 8, 0.99); border-top: 1px solid rgba(242,140,40,0.2); padding: 12px 0 20px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav .nav-link { padding: 12px 36px; font-size: 0.95rem; border-radius: 0; }
+    .mobile-nav .nav-link::after { bottom: 8px; left: 36px; }
+    .mobile-nav .nav-link:hover::after { width: calc(100% - 72px); left: 36px; }
+    .mobile-nav .nav-link.nav-reserve { margin: 12px 36px 0; padding: 12px 22px; border-radius: 30px; text-align: center; }
+    @media (max-width: 860px) { .main-nav { display: none; } .hamburger { display: flex; } .header-inner { padding: 0 24px; } }
+
+    @keyframes flamePulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(242,140,40,0.5)) drop-shadow(0 0 20px rgba(214,69,65,0.3)); }
+      50% { filter: drop-shadow(0 0 14px rgba(242,140,40,0.8)) drop-shadow(0 0 32px rgba(214,69,65,0.55)); }
+    }
+    .logo-emblem { animation: flamePulse 2.8s ease-in-out infinite; }
+
+    .scroll-hint {
+      position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+      font-size: 0.7rem; letter-spacing: 0.25em; color: rgba(242,140,40,0.5);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="#" class="logo-wrap" aria-label="참숯과 닭발 홈">
+      <svg class="logo-emblem" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="44" r="28" fill="#2B2B2B"/>
+        <circle cx="40" cy="44" r="28" fill="url(#coalGrad)" opacity="0.9"/>
+        <path d="M28 36 Q32 40 28 46 Q30 48 35 44" stroke="#1a1a1a" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <path d="M48 38 Q52 43 49 50" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M36 52 Q40 55 44 52" stroke="#1a1a1a" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <ellipse cx="40" cy="46" rx="16" ry="12" fill="url(#glowGrad)" opacity="0.5"/>
+        <path d="M40 12 C36 20 28 22 30 32 C26 28 25 22 28 17 C22 24 20 33 25 40 C20 36 18 28 21 22 C16 30 18 42 26 48 C20 46 16 40 17 33 C15 40 16 50 23 55 C32 62 48 62 57 55 C64 50 65 40 63 33 C64 40 60 46 54 48 C62 42 64 30 59 22 C62 28 60 36 55 40 C60 33 58 24 52 17 C55 22 54 28 50 32 C52 22 44 20 40 12Z" fill="url(#flameGrad1)"/>
+        <path d="M40 20 C38 26 33 27 34 33 C32 30 31 26 33 22 C29 27 29 34 32 39 C29 37 27 32 29 27 C27 32 28 39 33 43 C37 47 43 47 47 43 C52 39 53 32 51 27 C53 32 51 37 48 39 C51 34 51 27 47 22 C49 26 48 30 46 33 C47 27 42 26 40 20Z" fill="url(#flameGrad2)" opacity="0.85"/>
+        <path d="M40 27 C39 31 36 32 37 35 C36 34 35 31 36 29 C34 32 35 36 37 39 C36 38 35 35 36 32 C35 35 36 39 39 41 C41 43 44 41 43 39 C44 35 45 32 44 32 C45 35 44 38 43 39 C45 36 46 32 44 29 C45 31 44 34 43 35 C44 32 41 31 40 27Z" fill="url(#flameCore)" opacity="0.7"/>
+        <g transform="translate(30, 50) scale(0.42)" opacity="0.85">
+          <ellipse cx="24" cy="8" rx="10" ry="6" fill="#D64541"/>
+          <path d="M20 12 Q18 22 16 30 Q17 32 19 30 Q20 22 22 14" fill="#D64541"/>
+          <path d="M17 13 Q12 22 10 30 Q11 32 13 30 Q15 22 18 14" fill="#C84040"/>
+          <path d="M27 12 Q30 22 32 30 Q31 32 29 30 Q28 22 25 14" fill="#C84040"/>
+          <path d="M30 10 Q38 14 42 16 Q42 18 40 17 Q36 15 29 12" fill="#C84040"/>
+          <path d="M16 30 Q15 33 17 33" stroke="#8B2020" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M10 30 Q9 33 11 33" stroke="#8B2020" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M32 30 Q33 33 31 33" stroke="#8B2020" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <circle cx="32" cy="8" r="1.5" fill="#F28C28" opacity="0.7"/>
+        <circle cx="50" cy="6" r="1" fill="#F28C28" opacity="0.5"/>
+        <circle cx="44" cy="4" r="1.2" fill="#F8B84C" opacity="0.6"/>
+        <circle cx="35" cy="3" r="0.8" fill="#F8D080" opacity="0.5"/>
+        <circle cx="55" cy="10" r="0.9" fill="#F28C28" opacity="0.4"/>
+        <defs>
+          <radialGradient id="coalGrad" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#4a3520"/><stop offset="100%" stop-color="#1a1208"/></radialGradient>
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F28C28" stop-opacity="0.6"/><stop offset="100%" stop-color="#D64541" stop-opacity="0"/></radialGradient>
+          <linearGradient id="flameGrad1" x1="40" y1="12" x2="40" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFF0C0"/><stop offset="25%" stop-color="#F8C840"/><stop offset="55%" stop-color="#F28C28"/><stop offset="80%" stop-color="#D64541"/><stop offset="100%" stop-color="#8B2020" stop-opacity="0.3"/></linearGradient>
+          <linearGradient id="flameGrad2" x1="40" y1="20" x2="40" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFAE0"/><stop offset="30%" stop-color="#FFE060"/><stop offset="70%" stop-color="#F8A030"/><stop offset="100%" stop-color="#E06030" stop-opacity="0.5"/></linearGradient>
+          <linearGradient id="flameCore" x1="40" y1="27" x2="40" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="60%" stop-color="#FFF0A0" stop-opacity="0.6"/><stop offset="100%" stop-color="#FFD060" stop-opacity="0"/></linearGradient>
+        </defs>
+      </svg>
+      <div class="logo-text-block">
+        <span class="logo-main-text">참숯과 닭발</span>
+        <span class="logo-sub-text">Charcoal &amp; Spicy Chicken Feet</span>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#about"    class="nav-link">브랜드 소개</a>
+      <a href="#menu"     class="nav-link">메뉴</a>
+      <a href="#celeb"    class="nav-link">유명인 방문</a>
+      <a href="#review"   class="nav-link">리뷰</a>
+      <a href="#location" class="nav-link">오시는 길</a>
+      <a href="#reserve"  class="nav-link nav-reserve">예약하기</a>
+    </nav>
+    <button class="hamburger" aria-label="메뉴 열기" aria-expanded="false" id="hamburgerBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#about"    class="nav-link">브랜드 소개</a>
+    <a href="#menu"     class="nav-link">메뉴</a>
+    <a href="#celeb"    class="nav-link">유명인 방문</a>
+    <a href="#review"   class="nav-link">리뷰</a>
+    <a href="#location" class="nav-link">오시는 길</a>
+    <a href="#reserve"  class="nav-link nav-reserve">예약하기</a>
+  </nav>
+</header>
+
+<p class="scroll-hint">↓ 스크롤하면 헤더 축소 확인</p>
+
+<script>
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+  const btn = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  btn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileNav.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+</body>
+</html>

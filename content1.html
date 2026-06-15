@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>참숯과 닭발 - 콘텐츠 01 서울 1등 맛의 자신감</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Serif KR', 'Malgun Gothic', serif; background: #0f0a04; color: #f0e6d3; }
+
+    /* ── STORY SECTION ── */
+    .story-section { background: #0f0a04; }
+
+    .story-section-header {
+      max-width: 1160px; margin: 0 auto; padding: 100px 80px 72px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+    }
+    .story-section-header-left { flex: 1; }
+    .story-section-eyebrow {
+      font-size: 0.64rem; letter-spacing: 0.44em; text-transform: uppercase; color: #F28C28;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .story-section-eyebrow::before { content: ''; width: 24px; height: 1px; background: #F28C28; opacity: 0.55; }
+    .story-section-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: #f0e6d3; line-height: 1.22; letter-spacing: -0.02em; }
+    .story-section-title span { background: linear-gradient(135deg, #F28C28, #D64541); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .story-section-header-right { font-size: 0.82rem; font-weight: 300; color: rgba(240,215,175,0.45); line-height: 1.8; max-width: 280px; text-align: right; flex-shrink: 0; }
+
+    .story-block {
+      max-width: 1160px; margin: 0 auto; padding: 80px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px;
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .story-block.visible { opacity: 1; transform: translateY(0); }
+
+    .sb-num { font-size: clamp(4rem, 8vw, 7rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; background: linear-gradient(135deg, rgba(242,140,40,0.15) 0%, rgba(214,69,65,0.08) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; -webkit-text-stroke: 1px rgba(242,140,40,0.2); }
+    .sb-eyebrow { font-size: 0.62rem; letter-spacing: 0.38em; text-transform: uppercase; color: rgba(242,140,40,0.65); margin-bottom: 18px; }
+    .sb-title { font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 800; color: #f0e6d3; line-height: 1.28; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .sb-sub { font-size: 0.82rem; color: rgba(242,140,40,0.6); letter-spacing: 0.06em; margin-bottom: 28px; font-weight: 400; }
+    .sb-body { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .sb-body p { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: rgba(240,215,175,0.65); }
+    .sb-body strong { color: #F28C28; font-weight: 600; }
+    .sb-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .sb-tag { font-size: 0.68rem; letter-spacing: 0.06em; padding: 5px 14px; border-radius: 20px; background: rgba(242,140,40,0.08); border: 1px solid rgba(242,140,40,0.22); color: rgba(242,200,120,0.75); }
+    .sb-tag.r { background: rgba(214,69,65,0.08); border-color: rgba(214,69,65,0.22); color: rgba(230,140,120,0.8); }
+    .sb-link { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: #F28C28; text-decoration: none; transition: gap 0.22s; }
+    .sb-link:hover { gap: 14px; }
+    .sb-link svg { width: 14px; height: 14px; }
+
+    .sb-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 360px; }
+    .sb-visual-bg { position: absolute; inset: 0; border-radius: 24px; }
+    .vis1-bg { background: linear-gradient(145deg, #1a1006 0%, #0f0904 100%); border: 1px solid rgba(242,140,40,0.12); border-radius: 24px; }
+    .vis1-glow { position: absolute; bottom: 60px; width: 200px; height: 80px; border-radius: 50%; background: radial-gradient(ellipse, rgba(214,69,65,0.35) 0%, rgba(242,140,40,0.12) 50%, transparent 75%); filter: blur(12px); animation: glow1 2.8s ease-in-out infinite; }
+    .vis1-svg { position: relative; width: 200px; height: 240px; filter: drop-shadow(0 8px 32px rgba(242,140,40,0.35)); animation: flameSway 4s ease-in-out infinite; }
+
+    @keyframes glow1 { 0%,100% { opacity:0.7; transform:scaleX(1); } 50% { opacity:1; transform:scaleX(1.15); } }
+    @keyframes flameSway { 0%, 100% { transform: rotate(-1.5deg) scale(1); } 50% { transform: rotate(1.5deg) scale(1.02); } }
+
+    @media (max-width: 960px) {
+      .story-section-header { padding: 72px 40px 56px; flex-direction: column; align-items: flex-start; }
+      .story-section-header-right { text-align: left; max-width: 100%; }
+      .story-block { grid-template-columns: 1fr; gap: 40px; padding: 60px 40px; }
+      .sb-visual { min-height: 280px; }
+    }
+    @media (max-width: 600px) {
+      .story-section-header { padding: 56px 24px 44px; }
+      .story-block { padding: 48px 24px; }
+      .sb-num { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="story-section" id="menu">
+
+  <!-- 섹션 헤더 -->
+  <div class="story-section-header">
+    <div class="story-section-header-left">
+      <p class="story-section-eyebrow">Our Story</p>
+      <h2 class="story-section-title">참숯과 닭발이<br><span>특별한 세 가지 이유</span></h2>
+    </div>
+    <p class="story-section-header-right">
+      20년의 시간이 만들어낸 맛, 공간, 그리고 신뢰.<br>
+      세 가지 이야기가 하나의 식탁 위에 모입니다.
+    </p>
+  </div>
+
+  <!-- 블록 01 : 서울 1등 맛 -->
+  <div class="story-block" id="sb1">
+    <div class="sb-text">
+      <p class="sb-num">01</p>
+      <p class="sb-eyebrow">The Best in Seoul</p>
+      <h3 class="sb-title">서울 1등<br>맛의 자신감</h3>
+      <p class="sb-sub">Charcoal-grilled · 20-year Recipe</p>
+      <div class="sb-body">
+        <p><strong>참숯 위에서 구워낸 닭발</strong>은 다릅니다. 가스불이나 전기 그릴로는 절대 흉내 낼 수 없는, 숯불 특유의 그윽한 향이 살코기 깊숙이 스며들어 한 입 베어 무는 순간 온몸으로 퍼져나갑니다.</p>
+        <p>서울 시내 어떤 닭발집과 비교해도 뒤지지 않는다는 자신감, 그 중심에는 <strong>20년 넘게 다듬어온 비법 양념</strong>이 있습니다. 매운 듯 달고, 달콤한 듯 짭조름한 오묘한 균형이 자꾸만 손을 뻗게 만듭니다.</p>
+        <p>강남에서, 강북에서, 심지어 지방에서도 "서울 가면 꼭 들러야 할 곳"으로 입소문이 퍼졌습니다. 맛에 자신 있기에, 오늘도 변함없이 같은 자리에서 손님을 기다립니다.</p>
+      </div>
+      <div class="sb-tags">
+        <span class="sb-tag">참숯 직화구이</span>
+        <span class="sb-tag">20년 비법 양념</span>
+        <span class="sb-tag r">서울 대표 맛집</span>
+        <span class="sb-tag">원정 손님 다수</span>
+      </div>
+      <a href="#menu" class="sb-link">
+        메뉴 더 보기
+        <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="#F28C28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- 비주얼 1 : 숯불 화로 -->
+    <div class="sb-visual">
+      <div class="sb-visual-bg vis1-bg"></div>
+      <div class="vis1-glow"></div>
+      <svg class="vis1-svg" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="52" y="185" width="56" height="8" rx="4" fill="#2B2010" opacity="0.8"/>
+        <rect x="62" y="178" width="36" height="10" rx="3" fill="#1e1608"/>
+        <ellipse cx="80" cy="178" rx="46" ry="14" fill="#2a1e10"/>
+        <ellipse cx="80" cy="172" rx="44" ry="18" fill="url(#vCoal)"/>
+        <ellipse cx="80" cy="168" rx="40" ry="14" fill="#1a1208"/>
+        <path d="M54 165 Q62 170 55 178 Q58 180 65 175" stroke="#0d0a06" stroke-width="2" fill="none" opacity="0.6"/>
+        <path d="M92 163 Q102 168 98 176" stroke="#0d0a06" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M70 174 Q80 178 90 174" stroke="#0d0a06" stroke-width="1.2" fill="none" opacity="0.4"/>
+        <ellipse cx="80" cy="172" rx="32" ry="10" fill="url(#vGlow)" opacity="0.7"/>
+        <path d="M80 22 C76 36 66 39 68 54 C63 48 62 35 65 26 C58 37 56 54 63 66 C56 62 53 48 56 37 C49 51 51 68 60 78 C53 75 48 63 50 52 C44 64 46 82 56 91 C48 89 42 79 44 69 C40 80 42 98 53 106 C62 116 72 122 80 124 C88 122 98 116 107 106 C118 98 120 80 116 69 C118 79 112 89 104 91 C114 82 116 64 110 52 C112 63 107 75 100 78 C109 68 111 51 104 37 C107 48 104 62 97 66 C104 54 102 37 95 26 C98 35 97 48 92 54 C94 39 84 36 80 22Z" fill="url(#vFlame1)"/>
+        <path d="M80 42 C78 52 71 54 72 63 C70 60 69 52 71 45 C66 54 65 65 69 73 C65 71 63 63 64 55 C61 64 62 75 68 82 C72 87 76 90 80 91 C84 90 88 87 92 82 C98 75 99 64 96 55 C97 63 95 71 91 73 C95 65 96 54 91 45 C93 52 92 60 90 63 C91 54 84 52 80 42Z" fill="url(#vFlame2)" opacity="0.85"/>
+        <path d="M80 58 C79 64 75 65 76 69 C75 68 74 64 75 61 C73 65 73 70 75 74 C73 73 72 69 73 65 C72 69 72 74 75 77 C77 80 80 81 83 77 C86 74 86 69 85 65 C86 69 85 73 83 74 C85 70 85 65 83 61 C84 64 83 68 82 69 C83 65 80 64 80 58Z" fill="url(#vCore)" opacity="0.7"/>
+        <circle cx="65" cy="18" r="2.2" fill="#F8C840" opacity="0.8"/>
+        <circle cx="97" cy="12" r="1.6" fill="#F28C28" opacity="0.65"/>
+        <circle cx="88" cy="7" r="1.8" fill="#FFFAE0" opacity="0.7"/>
+        <circle cx="72" cy="5" r="1.4" fill="#F28C28" opacity="0.55"/>
+        <circle cx="108" cy="24" r="1.4" fill="#F8C840" opacity="0.5"/>
+        <circle cx="52" cy="26" r="1.6" fill="#F28C28" opacity="0.45"/>
+        <defs>
+          <radialGradient id="vCoal" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#4a3010"/><stop offset="100%" stop-color="#120c06"/></radialGradient>
+          <radialGradient id="vGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F28C28" stop-opacity="0.65"/><stop offset="100%" stop-color="#D64541" stop-opacity="0"/></radialGradient>
+          <linearGradient id="vFlame1" x1="80" y1="22" x2="80" y2="124" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFAE0"/><stop offset="22%" stop-color="#F8C840"/><stop offset="52%" stop-color="#F28C28"/><stop offset="78%" stop-color="#D64541"/><stop offset="100%" stop-color="#8B2020" stop-opacity="0.2"/></linearGradient>
+          <linearGradient id="vFlame2" x1="80" y1="42" x2="80" y2="91" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFCE8"/><stop offset="28%" stop-color="#FFE060"/><stop offset="65%" stop-color="#F8A030"/><stop offset="100%" stop-color="#E05030" stop-opacity="0.35"/></linearGradient>
+          <linearGradient id="vCore" x1="80" y1="58" x2="80" y2="81" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF0A0" stop-opacity="0"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  const blockObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        blockObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.story-block').forEach(b => blockObserver.observe(b));
+</script>
+</body>
+</html>
